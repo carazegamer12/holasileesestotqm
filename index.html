@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pregunta importante</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f7f7f7;
+            padding-top: 40px;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            width: 360px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+        }
+
+        img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .verdad {
+            color: #ff5c5c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <img id="foto" src="gatito.png" alt="foto">
+
+        <h2 id="pregunta">¿Estás enojada conmigo?</h2>
+
+        <div id="textos"></div>
+
+        <div id="botones">
+            <button onclick="si()">Sí</button>
+            <button onclick="no()">No</button>
+        </div>
+    </div>
+
+    <script>
+        let fase = 1;
+
+        function si() {
+            if (fase === 1) {
+                let p = document.createElement("p");
+                p.textContent = "¿segura?";
+                p.className = "verdad";
+                document.getElementById("textos").appendChild(p);
+            }
+        }
+
+        function no() {
+            if (fase === 1) {
+                document.getElementById("textos").innerHTML = "";
+                fase = 2;
+
+                document.getElementById("pregunta").textContent =
+                    "¿Entonces ya no estas enojada conmigo :D?";
+
+                document.getElementById("botones").innerHTML = `
+                <button onclick="final()">Sí</button>
+            `;
+            }
+        }
+
+        function final() {
+            document.getElementById("foto").src = "happy.png";
+
+            document.querySelector(".box").innerHTML += `
+            <h2>💞</h2>
+            <p>tqm perdón si te decepciono a veces :)</p>
+        `;
+
+            document.getElementById("botones")?.remove();
+            document.getElementById("pregunta")?.remove();
+            document.getElementById("textos")?.remove();
+        }
+    </script>
+
+</body>
+
+</html>
